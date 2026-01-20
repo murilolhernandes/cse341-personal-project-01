@@ -1,0 +1,38 @@
+{
+  "name": "cse341-personal-project-01",
+  "version": "1.0.0",
+  "description": "Personal Project 01 CRUD Operation",
+  "homepage": "https://github.com/murilolhernandes/cse341-personal-project-01#readme",
+  "bugs": {
+    "url": "https://github.com/murilolhernandes/cse341-personal-project-01/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/murilolhernandes/cse341-personal-project-01.git"
+  },
+  "license": "ISC",
+  "author": "Murilo Hernandes",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon server.js",
+    "swagger": "node ./swagger.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "dotenv": "^17.2.3",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "mongodb": "^7.0.0",
+    "mongoose": "^9.1.4",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.2",
+    "nodemon": "^3.1.11",
+    "prettier": "^3.8.0",
+    "swagger-autogen": "^2.23.7",
+    "typescript": "^5.9.3"
+  }
+}
