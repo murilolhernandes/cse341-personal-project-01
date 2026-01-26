@@ -1,5 +1,17 @@
 const { body, validationResult } = require('express-validator');
 
+const authorValidation = () => {
+  return [
+    body('firstName')
+      .trim()
+      .notEmpty().withMessage("Author's first name is required.")
+      .isString().withMessage("Author's first name must be a string."),
+    body('lastName')
+      .trim()
+      .isString().withMessage("Authors's last name must be a string.")
+  ]
+}
+
 const recipeValidation = () => {
   return [
     body('name')
@@ -50,6 +62,7 @@ const validate = (req, res, next) => {
 };
 
 module.exports = {
+  authorValidation,
   recipeValidation,
   validate
 };

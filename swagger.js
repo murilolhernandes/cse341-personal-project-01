@@ -6,7 +6,7 @@ const doc = {
     description: 'Recipes API',
   },
   host: 'localhost:8000',
-  schemes: ['http', 'https'],
+  schemes: ['http'],
 };
 
 const outputFile = './swagger.json';

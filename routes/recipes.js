@@ -4,9 +4,9 @@ const router = express.Router();
 
 const indexController = require("../controllers");
 
-router.get('/', indexController.getAll);
+router.get('/', indexController.getAllRecipes);
 
-router.get('/:id', indexController.getSingle);
+router.get('/:id', indexController.getSingleRecipe);
 
 router.post('/', 
   recipeValidation(),
