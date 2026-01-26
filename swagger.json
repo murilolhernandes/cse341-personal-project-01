@@ -5,10 +5,10 @@
     "description": "Recipes API",
     "version": "1.0.0"
   },
-  "host": "localhost:8000",
+  "host": "cse341-personal-project-01.onrender.com",
   "basePath": "/",
   "schemes": [
-    "http"
+    "https"
   ],
   "paths": {
     "/": {
