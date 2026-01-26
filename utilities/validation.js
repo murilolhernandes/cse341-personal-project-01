@@ -25,10 +25,10 @@ const recipeValidation = () => {
       .trim()
       .notEmpty().withMessage('Description is required.')
       .isString().withMessage('Description must be a string'),
-    body('author')
+    body('authorId')
       .trim()
-      .notEmpty().withMessage('Recipe author is required.')
-      .isString().withMessage('Recipe author must be a string'),
+      .notEmpty().withMessage('Recipe authorId is required.')
+      .isString().withMessage('Recipe authorId must be a string'),
     body('prepTime')
       .notEmpty().withMessage('Recipe preparation time is required.')
       .isString().withMessage('Recipe preparation time must be a string'),
