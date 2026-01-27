@@ -1,7 +1,6 @@
 const express = require('express');
 const mongodb = require('./db/connect');
 const bodyParser = require('body-parser');
-const dotenv = require("dotenv").config();
 const passport = require('passport');
 const session = require('express-session');
 const GitHubStrategy = require('passport-github2').Strategy;
@@ -40,9 +39,7 @@ passport.use(new GitHubStrategy({
   callbackURL: process.env.CALLBACK_URL
   },
   function(accessToken, refreshToken, profile, done) {
-    //User.findOrCreate({ githubId: profile.id}, function (err, user) {
-      return done(null, profile);
-    //});
+    return done(null, profile);
   }
 ));
 
@@ -59,10 +56,6 @@ app.get("/github/callback", passport.authenticate('github', {
     req.session.user = req.user;
     res.redirect('/');
   });
-
-process.on('uncaughtException', (err, origin) => {
-  console.log(process.stderr.fd, `Caught exception: ${err}\n` + `Exception Origin: ${origin}`);
-});
 
 mongodb.initDb((err) => {
   if (err) {
