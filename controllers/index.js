@@ -90,7 +90,7 @@ baseController.deleteAuthor = async (req, res, next) => {
     const authId = new ObjectId(authIdString);
     const result = await mongodb.getDb().db().collection('authors').deleteOne({ _id: authId });
     if (result.deletedCount > 0) {
-      const recipeResult = await mongodb.getDb().db().collection('recipes').deleteMany({ authorId: authIdString });
+      const recipeResult = await mongodb.getDb().db().collection('recipes').deleteMany({ authorId: authId });
       console.log(`Deleted ${recipeResult.deletedCount} recipes for author ${authIdString}`);
       res.status(204).send();
     } else {
@@ -136,11 +136,15 @@ baseController.getSingleRecipe = async (req, res, next) => {
 baseController.addRecipe = async (req, res, next) => {
   //#swagger.tags=['Recipes']
   try {
+    if (!ObjectId.isValid(req.body.authorId)) {
+      return res.status(400).json('Invalid Author ID format.');
+    }
+    const authorId = new ObjectId(req.body.authorId);
     const recipe = {
       name: req.body.name,
       recipeRating: req.body.recipeRating,
       description: req.body.description,
-      authorId: req.body.authorId,
+      authorId: authorId,
       prepTime: req.body.prepTime,
       cookTime: req.body.cookTime,
       additionalTime: req.body.additionalTime,
@@ -166,12 +170,16 @@ baseController.updateRecipe = async (req, res, next) => {
     if (!ObjectId.isValid(req.params.id)) {
       return res.status(400).json('Must use a valid ID to update a recipe.');
     }
+    if (!ObjectId.isValid(req.body.authorId)) {
+      return res.status(400).json('Invalid Author ID format.');
+    }
+    const authorId = new ObjectId(req.body.authorId);
     const recipeId = new ObjectId(req.params.id);
     const recipe = {
       name: req.body.name,
       recipeRating: req.body.recipeRating,
       description: req.body.description,
-      authorId: req.body.authorId,
+      authorId: authorId,
       prepTime: req.body.prepTime,
       cookTime: req.body.cookTime,
       additionalTime: req.body.additionalTime,
